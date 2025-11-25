@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+    <h1>О проекте</h1>
+    <p>Это учебный проект для управления сотрудниками.</p>
+
+    <h2>Наши сотрудники</h2>
+    <div style="display: flex; flex-wrap: wrap;">
+        {% for employee in employees %}
+            {% include 'includes/employee_card.html' %}
+        {% endfor %}
+    </div>
+{% endblock %}

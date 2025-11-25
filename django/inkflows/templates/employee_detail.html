@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ employee.user.first_name }}{% endblock %}
+
+{% block content %}
+    <h1>{{ employee.user.first_name }} {{ employee.user.last_name }} {{ employee.patronymic }}</h1>
+    <p><strong>Пол:</strong> {{ employee.get_gender_display }}</p>
+    <p><strong>Навыки:</strong> {{ employee.skills }} (Уровень: {{ employee.skill_level }})</p>
+    <p><strong>Описание:</strong> {{ employee.description }}</p>
+
+    <h3>Галерея</h3>
+    <div style="display: flex;">
+        {% for img in employee.images.all %}
+            <div style="margin-right: 10px;">
+                <img src="{{ img.image.url }}" alt="Фото" width="200">
+                <p>Фото №{{ img.order }}</p>
+            </div>
+        {% empty %}
+            <p>Нет фотографий.</p>
+        {% endfor %}
+    </div>
+
+    <br>
+    <a href="{% url 'employee_list' %}">Назад к списку</a>
+{% endblock %}
